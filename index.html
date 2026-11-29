@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorando la Ruta 7 – Una aventura por la Patagonia chilena</title>
+<meta name="description" content="Mapa y juegos para explorar la Carretera Austral en Chamiza, Puerto Montt.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--verde:#1f5f4a;--verde2:#2f7d62;--agua:#2a7fa8;--tierra:#b88a5a;--arena:#f6f1e7;--texto:#22302b;--blanco:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--arena);color:var(--texto);font-size:18px;line-height:1.55}
+header{background:linear-gradient(160deg,var(--verde),var(--agua));color:var(--blanco);text-align:center;padding:36px 18px 28px}
+header h1{margin:0 0 6px;font-size:2rem;letter-spacing:.5px}
+header p{margin:0 0 20px;font-size:1.1rem;opacity:.95}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:560px;margin:0 auto}
+.menu a{display:block;background:var(--blanco);color:var(--verde);text-decoration:none;font-weight:700;padding:14px 8px;border-radius:14px;font-size:1rem}
+.menu a:active{transform:scale(.97)}
+main{max-width:760px;margin:0 auto;padding:8px 16px 40px}
+section{background:var(--blanco);border-radius:18px;padding:20px;margin:18px 0;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+h2{margin:0 0 10px;color:var(--verde);font-size:1.45rem}
+.chip{display:inline-block;background:#e4efe9;color:var(--verde);border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:700;margin-bottom:8px}
+#mapa{height:420px;border-radius:14px;margin-top:10px;z-index:0}
+.nota{font-size:.88rem;color:#5b6b64}
+.card{width:240px}
+.card h3{margin:6px 0 4px;font-size:1.05rem;color:var(--verde)}
+.card p{margin:4px 0;font-size:.9rem;line-height:1.35}
+.card img{width:100%;height:120px;object-fit:cover;border-radius:8px;display:block}
+.ph{width:100%;height:120px;border-radius:8px;background:repeating-linear-gradient(45deg,#e4efe9,#e4efe9 10px,#d5e6dd 10px,#d5e6dd 20px);display:flex;align-items:center;justify-content:center;text-align:center;font-size:.8rem;color:var(--verde);padding:6px}
+.cred{font-size:.72rem;color:#6b7a73;margin:2px 0 4px}
+.dato{background:#fff6dc;border-radius:8px;padding:6px 8px}
+.reto{background:#e3f1f8;border-radius:8px;padding:6px 8px}
+ul.lista{padding-left:20px}
+.tarea{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:12px;background:var(--arena);margin:8px 0;cursor:pointer}
+.tarea input{width:26px;height:26px;flex:none;accent-color:var(--verde)}
+button.grande{display:block;width:100%;background:var(--verde2);color:var(--blanco);border:0;border-radius:14px;padding:16px;font-size:1.1rem;font-weight:700;margin-top:12px;cursor:pointer}
+button.opc{display:block;width:100%;text-align:left;background:var(--arena);border:2px solid transparent;border-radius:12px;padding:12px;margin:8px 0;font-size:1rem;cursor:pointer;color:var(--texto)}
+button.opc.ok{background:#d9f0e2;border-color:var(--verde2)}
+button.opc.mal{background:#fbe2dd;border-color:#c0584a}
+#insignia{display:none;text-align:center;background:#fff6dc;border-radius:16px;padding:18px;margin-top:14px}
+#insignia strong{font-size:1.3rem;color:var(--verde)}
+footer{text-align:center;padding:20px 16px 36px;color:#4b5a54;font-size:.95rem}
+footer b{color:var(--verde)}
+</style>
+</head>
+<body>
+<header>
+  <h1>EXPLORANDO LA RUTA 7</h1>
+  <p>Una aventura por la Patagonia chilena.</p>
+  <nav class="menu">
+    <a href="#mapa-sec">🗺️ Mapa</a>
+    <a href="#ruta">🛣️ ¿Qué es la Ruta 7?</a>
+    <a href="#historia">📜 Historia</a>
+    <a href="#naturaleza">🌿 Naturaleza</a>
+    <a href="#exploradores">🧭 Exploradores</a>
+    <a href="#cuidemos">💚 Cuidemos</a>
+  </nav>
+</header>
+
+<main>
+<section id="mapa-sec">
+  <span class="chip">Toca los marcadores</span>
+  <h2>Mapa de Chamiza</h2>
+  <p>Toca cada marcador 📍 para conocer un lugar, ver un dato curioso y aceptar un pequeño desafío.</p>
+  <div id="mapa" aria-label="Mapa interactivo de Chamiza"></div>
+  <p class="nota">Las ubicaciones son aproximadas. Mapa: © colaboradores de OpenStreetMap.</p>
+</section>
+
+<section id="ruta">
+  <h2>¿Qué es la Ruta 7?</h2>
+  <p>La Ruta 7 se llama también <b>Carretera Austral</b>. Es un camino larguísimo que empieza en <b>Puerto Montt</b> y llega hasta <b>Villa O’Higgins</b>, en el sur de Chile. Mide más de <b>1.200 kilómetros</b> (alrededor de 1.240).</p>
+  <p>Cruza la Región de Los Lagos y la Región de Aysén, y para recorrerla completa hay que subir a unos barcos llamados <b>transbordadores</b> (balsas). Hay partes con pavimento y partes con ripio (piedritas).</p>
+  <p>¡Nuestra aventura empieza cerca del principio del camino, en <b>Chamiza</b>, al este de la ciudad de Puerto Montt!</p>
+</section>
+
+<section id="historia">
+  <h2>Historia</h2>
+  <p>Hace mucho tiempo, esta parte de la Patagonia era muy difícil de recorrer: había montañas, bosques, fiordos y ríos. No había un camino que uniera todo el territorio.</p>
+  <p>En <b>1976</b> comenzó la construcción de la Carretera Austral. Trabajaron el Cuerpo Militar del Trabajo y el Ministerio de Obras Públicas, abriendo el camino poco a poco entre cerros y bosques.</p>
+  <p>Los últimos kilómetros hasta Villa O’Higgins se abrieron en el año <b>2000</b>. ¡Fueron más de 20 años de trabajo! Y todavía se siguen haciendo mejoras en el camino.</p>
+</section>
+
+<section id="naturaleza">
+  <h2>Naturaleza y turismo</h2>
+  <p>En Chamiza el río se junta con el mar. Ahí hay un <b>humedal marino</b>: un lugar donde el agua sube y baja con las mareas y deja barro y pastos. Es un restaurante para las aves: encuentran mucha comida.</p>
+  <p>Algunas aves viajan desde muy lejos, hasta desde Alaska, para descansar y alimentarse allí. Por eso es un lugar tan importante para la naturaleza.</p>
+  <p>Para conocer la zona, lo mejor es ir con un adulto, mirar con calma y respetar los lugares. Antes de visitar, pregunta qué lugares están abiertos y si necesitas permiso, porque algunos terrenos son privados.</p>
+</section>
+
+<section id="exploradores">
+  <h2>Pequeños exploradores</h2>
+  <p>Marca cada desafío cuando lo cumplas:</p>
+  <label class="tarea"><input type="checkbox"> <span>🐦 <b>Aves:</b> con un adulto, mira desde lejos y cuenta 5 aves distintas.</span></label>
+  <label class="tarea"><input type="checkbox"> <span>🌊 <b>Río:</b> encuentra en el mapa dónde el río Chamiza llega al mar.</span></label>
+  <label class="tarea"><input type="checkbox"> <span>⛰️ <b>Montañas:</b> mira el horizonte y dibuja la forma de las montañas que ves.</span></label>
+  <label class="tarea"><input type="checkbox"> <span>🛶 <b>Canoas:</b> dibuja cómo imaginas la canoa de las personas que vivieron en Piedra Azul.</span></label>
+  <label class="tarea"><input type="checkbox"> <span>🧤 <b>Cuidador:</b> recoge tu basura y la de un amigo y llévala a un basurero.</span></label>
+  <button class="grande" id="btnReto">🏆 ¡Reto final!</button>
+  <div id="reto" style="display:none"></div>
+  <div id="insignia"><strong>🏅 ¡Explorador/a de la Ruta 7!</strong><p>Completaste el reto. ¡Gracias por cuidar la Patagonia!</p></div>
+</section>
+
+<section id="cuidemos">
+  <h2>Cuidemos la Patagonia</h2>
+  <ul class="lista">
+    <li>🗑️ <b>No dejes basura.</b> Lo que llevas, te lo llevas de vuelta.</li>
+    <li>🦆 <b>Respeta a los animales.</b> Míralos desde lejos y sin hacer ruido. No los persigas ni los alimentes.</li>
+    <li>🐚 <b>Protege los lugares patrimoniales.</b> Los conchales y otros sitios antiguos no se tocan, no se excavan y no se llevan piedras ni conchas.</li>
+    <li>🔥 <b>Cuida el bosque.</b> No hagas fuego sin un adulto y sin permiso.</li>
+    <li>👨‍👩‍👧 <b>Camina siempre acompañado</b> de un adulto.</li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <p><b>Creado por Juan y su familia.</b></p>
+  <p class="nota">Información basada en fuentes verificables: Convención sobre los Humedales / WHSRN (humedal marino de Coihuín), publicaciones arqueológicas sobre el sitio 10PM014 «Conchal Piedra Azul» y datos del Ministerio de Obras Públicas y medios chilenos sobre la Carretera Austral. Las fotos son de la familia, a menos que se indique otra fuente.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+// === DATOS EDITABLES ===
+// lat/lng son aproximadas. Cambia 'foto' por el archivo que subas a la carpeta fotos/
+var lugares=[
+ {nombre:'Río Chamiza',lat:-41.498,lng:-72.822,foto:'fotos/rio-chamiza.jpg',credito:'Foto: familia de Juan',
+  desc:'Este río baja desde el lago Chapo y llega al mar en el Seno de Reloncaví.',
+  dato:'¡Un río con dos nombres! También se le conoce como río Coihuín.',
+  reto:'Mira el mapa: ¿dónde termina el río y empieza el mar?'},
+ {nombre:'Humedal marino de Coihuín',lat:-41.5028,lng:-72.8353,foto:'fotos/humedal-coihuin.jpg',credito:'Foto: familia de Juan',
+  desc:'Está donde el río Chamiza llega al mar. Es muy ancho y es casa y parada de descanso para muchas aves.',
+  dato:'Cada año llegan aves desde Alaska, como el zarapito de pico recto (Limosa haemastica). Es un sitio reconocido a nivel internacional.',
+  reto:'Con un adulto, mira desde lejos y cuenta 5 aves distintas sin molestarlas.'},
+ {nombre:'Piedra Azul y sus conchales',lat:-41.4934,lng:-72.8077,foto:'fotos/piedra-azul.jpg',credito:'Foto: familia de Juan',
+  desc:'En la bahía de Chamiza hay un conchal: un depósito de conchas que dejaron personas que navegaban en canoas y vivían del mar.',
+  dato:'Los estudios científicos ubican partes de este conchal hace más de 6.000 años.',
+  reto:'¿Qué crees que comían? Dibuja una canoa como las que usaban.'}
+];
+
+function falla(img){var d=document.createElement('div');d.className='ph';d.textContent='📷 Agrega tu foto en: '+img.getAttribute('data-ruta');img.replaceWith(d);}
+
+var mapa=L.map('mapa',{scrollWheelZoom:false}).setView([-41.4985,-72.822],12);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(mapa);
+lugares.forEach(function(l){
+  var html='<div class="card"><img src="'+l.foto+'" data-ruta="'+l.foto+'" alt="'+l.nombre+'" onerror="falla(this)">'+
+   '<div class="cred">'+l.credito+'</div><h3>'+l.nombre+'</h3><p>'+l.desc+'</p>'+
+   '<p class="dato">💡 <b>Dato curioso:</b> '+l.dato+'</p><p class="reto">🎯 <b>Desafío:</b> '+l.reto+'</p>'+
+   '<p class="cred">📍 Ubicación aproximada</p></div>';
+  L.marker([l.lat,l.lng]).addTo(mapa).bindPopup(html,{maxWidth:260});
+});
+
+// === RETO FINAL ===
+var preguntas=[
+ {q:'¿En qué ciudad empieza la Ruta 7?',o:['Puerto Montt','Santiago','Punta Arenas'],c:0},
+ {q:'¿Más o menos cuántos kilómetros mide la Carretera Austral?',o:['120 km','1.240 km','12.400 km'],c:1},
+ {q:'¿De dónde viajan algunas aves hasta el humedal de Coihuín?',o:['De Alaska','De la Antártica','De Brasil'],c:0},
+ {q:'¿Qué es un conchal?',o:['Un tipo de río','Un depósito de conchas que dejaron personas antiguas','Una montaña con nieve'],c:1},
+ {q:'Si encuentras basura en la naturaleza, ¿qué haces?',o:['La dejo ahí','La entierro','La llevo a un basurero'],c:2}
+];
+var aciertos=0,actual=0;
+var cont=document.getElementById('reto');
+function mostrar(){
+  if(actual>=preguntas.length){
+    cont.innerHTML='<p><b>Respondiste bien '+aciertos+' de '+preguntas.length+'.</b></p>';
+    if(aciertos>=4){document.getElementById('insignia').style.display='block';}
+    else{cont.innerHTML+='<p>¡Casi! Lee de nuevo las secciones y vuelve a intentarlo.</p><button class="grande" onclick="reiniciar()">Intentar otra vez</button>';}
+    return;
+  }
+  var p=preguntas[actual],h='<p><b>'+(actual+1)+'/'+preguntas.length+'. '+p.q+'</b></p>';
+  p.o.forEach(function(t,i){h+='<button class="opc" data-i="'+i+'">'+t+'</button>';});
+  cont.innerHTML=h;
+  cont.querySelectorAll('.opc').forEach(function(b){b.onclick=function(){
+    var i=+b.dataset.i,ok=i===p.c;if(ok)aciertos++;
+    cont.querySelectorAll('.opc').forEach(function(x){x.disabled=true;});
+    b.classList.add(ok?'ok':'mal');
+    if(!ok)cont.querySelectorAll('.opc')[p.c].classList.add('ok');
+    setTimeout(function(){actual++;mostrar();},1100);
+  };});
+}
+function reiniciar(){aciertos=0;actual=0;mostrar();}
+document.getElementById('btnReto').onclick=function(){cont.style.display='block';document.getElementById('insignia').style.display='none';reiniciar();cont.scrollIntoView({behavior:'smooth'});};
+</script>
+</body>
+</html>
