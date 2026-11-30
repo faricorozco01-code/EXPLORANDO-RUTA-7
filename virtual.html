@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guardianes de la Ruta 7 – Misión Cuidar</title>
+<style>
+:root{--verde:#1f5f4a;--verde2:#2f7d62;--agua:#2a7fa8;--tierra:#b88a5a;--arena:#f6f1e7;--texto:#22302b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--arena);color:var(--texto);font-size:18px;line-height:1.55}
+header{background:linear-gradient(160deg,var(--verde),var(--agua));color:#fff;text-align:center;padding:26px 16px 20px}
+header h1{margin:6px 0;font-size:1.7rem}header p{margin:0;opacity:.95}
+.vol{color:#fff;font-size:.9rem}
+main{max-width:720px;margin:0 auto;padding:8px 16px 40px}
+section{background:#fff;border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+h2{margin:0 0 8px;color:var(--verde);font-size:1.4rem}h3{color:var(--verde);margin:16px 0 6px}
+.chip{display:inline-block;background:#e4efe9;color:var(--verde);border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:700}
+.nota{font-size:.85rem;color:#5b6b64}
+input,textarea{width:100%;font:inherit;padding:10px;border:2px solid #d5e0da;border-radius:12px;margin:4px 0 10px}
+button{font:inherit;cursor:pointer}
+button.opc{display:block;width:100%;text-align:left;background:var(--arena);border:2px solid transparent;border-radius:12px;padding:12px;margin:8px 0;color:var(--texto)}
+button.opc.sel{border-color:var(--verde2);background:#d9f0e2}
+button.grande{display:block;width:100%;background:var(--verde2);color:#fff;border:0;border-radius:14px;padding:16px;font-size:1.1rem;font-weight:700;margin-top:12px}
+.cols{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}.sw{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #bbb}
+.pv svg{width:120px;height:120px;display:block;margin:0 auto}
+.big{font-size:3.4rem;text-align:center}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:10px 0;font-size:.85rem}
+.b{height:10px;background:#e4efe9;border-radius:99px;overflow:hidden}.b i{display:block;height:100%;background:var(--verde2);transition:width .5s}
+.cons{background:#fff6dc;border-radius:12px;padding:10px 12px;margin:10px 0}
+.pf{display:flex;gap:12px;align-items:center}.pf svg{width:90px;height:90px;flex:none}
+table{border-collapse:collapse;width:100%;font-size:.85rem}td,th{border:1px solid #bbb;padding:4px;text-align:center}td:first-child{text-align:left}
+label.ck{display:flex;gap:10px;align-items:flex-start;padding:8px;background:var(--arena);border-radius:12px;margin:6px 0}
+label.ck input{width:24px;height:24px;margin:0;flex:none}
+@media print{body{background:#fff}header,.noprint{display:none!important}main{padding:0}section{box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="vol" href="./">← Volver a Explorando la Ruta 7</a>
+  <h1>🌱 GUARDIANES DE LA RUTA 7</h1>
+  <p>Una misión para pensar, decidir y cuidar la Patagonia.</p>
+</header>
+<main id="app"></main>
+<script>
+var PUDU='<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><g stroke="#4a2f1b" stroke-width="2" stroke-linejoin="round"><rect x="28" y="68" width="7" height="22" rx="3" fill="#7a4f2e"/><rect x="42" y="70" width="7" height="20" rx="3" fill="#7a4f2e"/><rect x="58" y="70" width="7" height="20" rx="3" fill="#7a4f2e"/><rect x="70" y="68" width="7" height="22" rx="3" fill="#7a4f2e"/><ellipse cx="50" cy="60" rx="30" ry="18" fill="#b07a4c"/><circle cx="80" cy="40" r="14" fill="#c08a5a"/><path d="M76 28 L72 14 M85 28 L90 14" fill="none" stroke-width="3"/><ellipse cx="70" cy="33" rx="5" ry="8" fill="#c08a5a" transform="rotate(-25 70 33)"/></g><circle cx="42" cy="54" r="3" fill="#f6e3c4"/><circle cx="54" cy="50" r="3" fill="#f6e3c4"/><circle cx="62" cy="60" r="3" fill="#f6e3c4"/><circle cx="46" cy="66" r="3" fill="#f6e3c4"/><circle cx="84" cy="38" r="4" fill="#fff"/><circle cx="85" cy="38" r="2" fill="#222"/><circle cx="92" cy="44" r="2.6" fill="#3a2414"/><path d="M21 58 q-9 -2 -9 -9" stroke="#4a2f1b" stroke-width="3" fill="none"/></svg>';
+var COL=['#2a7fa8','#d94f4f','#f2b632','#7b5cc4','#2f9e6b','#e07ab0'];
+var M=[{i:'💧',n:'Agua'},{i:'🐦',n:'Aves'},{i:'🌲',n:'Bosque'},{i:'🐚',n:'Memoria'}];
+var ESC=[
+{lugar:'Río Chamiza',e:'🌊',t:'Caminas junto al río y ves bolsas de plástico atascadas entre las piedras.',
+ o:[{t:'Sigo caminando: no es mi basura.',c:'El río puede arrastrar las bolsas hasta el mar, donde pueden dañar a los animales.',m:[-2,-1,0,0]},
+    {t:'Las saco con un adulto y las llevo a un basurero.',c:'¡Evitaste que la basura viaje por el agua! Cada bolsa que sacas es una menos en el mar.',m:[2,1,0,0]},
+    {t:'Las tiro río abajo: el agua se las lleva.',c:'El agua no hace desaparecer la basura: solo la lleva a otro lugar, más lejos.',m:[-3,-1,0,0]}],
+ p1:'Si fueras un pez del río, ¿qué sentirías al ver las bolsas?',p2:'¿Quién más, además de los animales, se afecta cuando un río está sucio?'},
+{lugar:'Humedal de Coihuín',e:'🐦',t:'Muchas aves descansan en el barro. Un grupo corre hacia ellas para sacarles una foto de cerca.',
+ o:[{t:'Las miro desde lejos y en silencio.',c:'Las aves siguen descansando y comiendo. Algunas viajaron muchísimo y necesitan juntar fuerzas.',m:[0,3,0,0]},
+    {t:'Me acerco despacito para una foto bonita.',c:'Quizás las asustes: si salen volando, gastan energía que necesitan para su viaje.',m:[0,-1,0,0]},
+    {t:'Corro con el grupo: ¡quiero verlas volar!',c:'Las aves huyen y pierden tiempo de descanso y de comida.',m:[0,-3,0,0]}],
+ p1:'Si pudieras hablar con las aves, ¿qué les dirías?',p2:'¿Qué regla pondrías para que todas las personas disfruten el humedal sin molestar a las aves?'},
+{lugar:'Piedra Azul',e:'🐚',t:'En un conchal antiguo ves una concha muy linda. Quieres llevártela de recuerdo.',
+ o:[{t:'Me la llevo: es solo una concha.',c:'Si todos hacen lo mismo, el lugar se va desordenando y se pierde información de cómo vivían las personas antiguas.',m:[0,0,0,-2]},
+    {t:'La dejo y le tomo una foto.',c:'¡Te llevas el recuerdo y el lugar queda igual para que otras personas aprendan de él!',m:[0,0,0,3]},
+    {t:'Junto varias para venderlas.',c:'Sacar conchas de un sitio antiguo lo daña. Los sitios antiguos se protegen para cuidar la historia.',m:[0,0,0,-3]}],
+ p1:'¿Qué crees que comían las personas que dejaron estas conchas?',p2:'¿Por qué es útil que los científicos encuentren las conchas en su lugar original?'},
+{lugar:'Bosque',e:'🌲',t:'Hace calor y el pasto está seco. En el picnic alguien quiere hacer una fogata.',
+ o:[{t:'Propongo comer algo frío y no hacer fuego.',c:'¡Buena idea! Sin fuego no hay riesgo de incendio, y todos disfrutan igual.',m:[0,0,3,0]},
+    {t:'Hacemos una fogata chiquita, lejos de los árboles.',c:'El viento puede llevar una chispa. En pasto seco, un fuego pequeño puede crecer rápido.',m:[0,0,-2,0]},
+    {t:'Hacemos fuego y lo apagamos con agua al irnos.',c:'Apagarlo es importante, pero el peligro está mientras el fuego está prendido. Sin permiso, mejor evitarlo.',m:[0,-1,-1,0]}],
+ p1:'¿Qué animales perderían su casa si el bosque se quema?',p2:'¿Cómo convencerías con calma a un adulto de no hacer fuego?'},
+{lugar:'Tu comunidad',e:'🧒',t:'Tu amigo tira un papel al suelo y dice: «¡Es solo uno!».',
+ o:[{t:'Lo recojo y le explico sin burlarme.',c:'Mostraste que un papel sí importa, y que se puede decir con respeto. ¡Eso es liderazgo!',m:[1,1,1,1]},
+    {t:'Me río y no digo nada.',c:'Los gestos pequeños se copian. Si nadie dice nada, parece normal.',m:[-1,0,-1,0]},
+    {t:'Lo ignoro.',c:'Un papel parece poco, pero si muchas personas hacen lo mismo, se vuelven muchísimos.',m:[-1,0,0,0]}],
+ p1:'¿Cómo te sentirías si alguien te explicara con cariño cómo cuidar la naturaleza?',p2:'¿Qué acción pequeña tuya podrían copiar otras personas?'}
+];
+var COMP=['Llevar mi botella reutilizable','Cerrar la llave mientras me cepillo los dientes','Separar la basura para reciclar','Recoger al menos 3 basuras cuando salgo a pasear','Mirar a los animales desde lejos','Explicarle a un amigo por qué cuidar la naturaleza'];
+var S={};
+function $(i){return document.getElementById(i);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function pudi(c){return PUDU.replace('</svg>','<rect x="62" y="47" width="22" height="9" rx="4" fill="'+c+'" stroke="#333" stroke-width="1.5"/></svg>');}
+function vista(h){$('app').innerHTML=h;window.scrollTo(0,0);}
+function barras(){return M.map(function(m,i){return '<div><span>'+m.i+' '+m.n+'</span><div class="b"><i style="width:'+S.met[i]*10+'%"></i></div></div>';}).join('');}
+
+function inicio(){S={nom:'',col:COL[0],ed:0,met:[5,5,5,5],resp:[],i:0};
+ vista('<section><h2>¡Hola, futuro Guardián o futura Guardiana!</h2><p>Pudi necesita tu ayuda. Vas a pasar por 5 lugares de la Ruta 7 y tomar decisiones. <b>Cada decisión tiene consecuencias</b>, y al final tú decides cómo quieres cuidar la naturaleza.</p>'+
+ '<label><b>Tu apodo de Guardián</b><input id="nom" maxlength="20" placeholder="Ej: Cóndor veloz"></label>'+
+ '<p><b>Elige el color de la bufanda de Pudi</b></p><div id="pv" class="pv">'+pudi(S.col)+'</div><div class="cols">'+COL.map(function(c){return '<button class="sw" style="background:'+c+'" onclick="color(\''+c+'\')" aria-label="Elegir color"></button>';}).join('')+'</div>'+
+ '<p><b>¿Qué nivel quieres?</b></p><button class="opc" id="e0" onclick="nivel(0)">🧭 Explorador (7 a 9 años)</button><button class="opc" id="e1" onclick="nivel(1)">🔬 Científico (10 a 12 años)</button>'+
+ '<button class="grande" onclick="empezar()">🚀 ¡Empezar la misión!</button><p class="nota">Todo ocurre en tu pantalla: no se guarda ni se envía ninguna información.</p></section>');nivel(0);}
+function color(c){S.col=c;$('pv').innerHTML=pudi(c);}
+function nivel(n){S.ed=n;$('e0').className='opc'+(n==0?' sel':'');$('e1').className='opc'+(n==1?' sel':'');}
+function empezar(){S.nom=($('nom').value||'').trim()||'Guardián';mision(0);}
+
+function mision(i){S.i=i;var e=ESC[i];
+ vista('<section><span class="chip">Misión '+(i+1)+' de '+ESC.length+' · '+e.lugar+'</span><div class="mt" id="mt">'+barras()+'</div><div class="big">'+e.e+'</div><p><b>'+e.t+'</b></p><p>¿Qué haces?</p>'+
+ e.o.map(function(o,k){return '<button class="opc" id="o'+k+'" onclick="elegir('+k+')">'+o.t+'</button>';}).join('')+'<div id="res"></div></section>');}
+function elegir(k){if(S.resp[S.i])return;var e=ESC[S.i],o=e.o[k];
+ S.resp[S.i]={k:k,txt:''};
+ o.m.forEach(function(v,j){S.met[j]=Math.max(0,Math.min(10,S.met[j]+v));});
+ e.o.forEach(function(x,j){$('o'+j).className='opc'+(j==k?' sel':'');});
+ $('mt').innerHTML=barras();
+ var p=e.p1+(S.ed==1?'<br><br>'+e.p2:'');
+ $('res').innerHTML='<div class="cons">👉 <b>Consecuencia:</b> '+o.c+'</div><p><b>🧠 Piensa tú:</b> '+p+'</p><textarea id="ref" rows="3" placeholder="Escribe tu idea con tus palabras. No hay respuesta incorrecta."></textarea><button class="grande" onclick="siguiente()">Guardar mi idea y seguir ➡️</button>';}
+function siguiente(){S.resp[S.i].txt=($('ref').value||'').trim();if(S.i+1<ESC.length)mision(S.i+1);else final();}
+
+function mejor(){var a=0,b=0;S.met.forEach(function(v,i){if(v>S.met[a])a=i;if(v<S.met[b])b=i;});return [a,b];}
+function final(){var r=mejor(),f=M[r[0]],d=M[r[1]];
+ vista('<section><span class="chip">¡Misión completa!</span><h2>Así quedó tu mapa de la naturaleza</h2><div class="mt">'+barras()+'</div>'+
+ '<p>Tu mayor fortaleza es <b>'+f.i+' '+f.n+'</b>. Lo que más necesita tu ayuda es <b>'+d.i+' '+d.n+'</b>.</p>'+
+ '<p class="nota">Estos números son un juego para pensar: en la vida real, cada decisión pequeña suma.</p>'+
+ '<h3>🌟 Elige hasta 3 compromisos reales para esta semana</h3>'+
+ COMP.map(function(c,i){return '<label class="ck"><input type="checkbox" class="cc" value="'+i+'" onchange="tope(this)"><span>'+c+'</span></label>';}).join('')+
+ '<label><b>Mi propio compromiso (invéntalo tú)</b><input id="propio" maxlength="80" placeholder="Algo que solo tú se te ocurra"></label>'+
+ '<button class="grande" onclick="crear()">🛂 Crear mi pasaporte</button></section>');}
+function tope(el){var n=document.querySelectorAll('.cc:checked').length;if(n>3){el.checked=false;}}
+function crear(){var cs=[];document.querySelectorAll('.cc:checked').forEach(function(c){cs.push(COMP[+c.value]);});
+ var p=($('propio').value||'').trim();if(p)cs.push(p);if(!cs.length){alert('Elige al menos un compromiso.');return;}
+ pasaporte(cs);}
+function pasaporte(cs){var r=mejor(),f=M[r[0]],h='';
+ ESC.forEach(function(e,i){var x=S.resp[i]||{k:0,txt:''};h+='<p><b>'+e.e+' '+e.lugar+':</b> '+esc(e.o[x.k].t)+'<br><i>Mi idea:</i> '+(x.txt?esc(x.txt):'—')+'</p>';});
+ var dias='<tr><th>Compromiso</th><th>L</th><th>M</th><th>M</th><th>J</th><th>V</th><th>S</th><th>D</th></tr>';
+ cs.forEach(function(c){dias+='<tr><td>'+esc(c)+'</td>'+'<td>☐</td>'.repeat(7)+'</tr>';});
+ vista('<section id="pas"><h2>🛂 Pasaporte de Guardián/a de la Ruta 7</h2><div class="pf">'+pudi(S.col)+'<div><b>'+esc(S.nom)+'</b><br>Mi fortaleza: '+f.i+' '+f.n+'<br><span class="nota">'+new Date().toLocaleDateString('es')+'</span></div></div>'+
+ '<div class="mt">'+barras()+'</div><h3>Mis decisiones y mis ideas</h3>'+h+'<h3>Mi reto de 7 días</h3><p class="nota">Marca cada día que cumplas tu compromiso.</p><table>'+dias+'</table>'+
+ '<p class="nota" style="margin-top:12px">Creado por Juan y su familia · Explorando la Ruta 7</p></section>'+
+ '<section class="noprint"><button class="grande" onclick="window.print()">🖨️ Imprimir o guardar como PDF</button><button class="grande" style="background:var(--tierra)" onclick="inicio()">🔄 Empezar de nuevo</button></section>');}
+inicio();
+</script>
+</body>
+</html>

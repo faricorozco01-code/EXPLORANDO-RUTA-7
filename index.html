@@ -41,10 +41,19 @@ button.opc.mal{background:#fbe2dd;border-color:#c0584a}
 #insignia strong{font-size:1.3rem;color:var(--verde)}
 footer{text-align:center;padding:20px 16px 36px;color:#4b5a54;font-size:.95rem}
 footer b{color:var(--verde)}
+.pj{display:flex;gap:12px;flex-wrap:wrap}.pj>div{flex:1 1 200px;background:var(--arena);border-radius:14px;padding:12px;text-align:center}.pj svg{width:110px;height:110px}.pj p{margin:6px 0 0;font-size:.95rem}
+.gw{position:relative}#cv{width:100%;height:auto;border-radius:14px;background:#cfe8f0;touch-action:manipulation;display:block}
+.ov{position:absolute;inset:0;background:rgba(20,45,38,.85);color:#fff;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;gap:4px;font-size:1rem}.ov h3{margin:0}.ov p{margin:4px 0}
+.ov button{background:#f2b632;color:#2b2200;border:0;border-radius:12px;padding:10px 16px;font-size:1rem;font-weight:700;margin:3px;cursor:pointer}
+.ctl{display:flex;gap:10px;margin-top:10px}.ctl button{flex:1;padding:16px;font-size:1.1rem;font-weight:700;border:0;border-radius:14px;color:#fff;background:var(--agua);cursor:pointer}.ctl button+button{background:var(--tierra)}
+#gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}#gal figure{margin:0;background:var(--arena);border-radius:12px;overflow:hidden}#gal img{width:100%;height:120px;object-fit:cover;display:block}#gal figcaption{padding:6px 8px;font-size:.85rem}
+details{background:var(--arena);border-radius:12px;padding:10px 12px;margin:8px 0}summary{font-weight:700;cursor:pointer}
+a.grande{display:block;text-align:center;text-decoration:none;background:var(--verde2);color:#fff;border-radius:14px;padding:16px;font-weight:700;margin-top:12px}
 </style>
 </head>
 <body>
 <header>
+  <div id="pj-h" style="width:84px;margin:0 auto 4px"></div>
   <h1>EXPLORANDO LA RUTA 7</h1>
   <p>Una aventura por la Patagonia chilena.</p>
   <nav class="menu">
@@ -53,6 +62,10 @@ footer b{color:var(--verde)}
     <a href="#historia">📜 Historia</a>
     <a href="#naturaleza">🌿 Naturaleza</a>
     <a href="#exploradores">🧭 Exploradores</a>
+    <a href="#juego">🎮 Juego</a>
+    <a href="#personajes">🦌 Personajes</a>
+    <a href="#fotos">📸 Fotos</a>
+    <a href="virtual.html">🌱 Misión Guardián</a>
     <a href="#cuidemos">💚 Cuidemos</a>
   </nav>
 </header>
@@ -98,6 +111,36 @@ footer b{color:var(--verde)}
   <button class="grande" id="btnReto">🏆 ¡Reto final!</button>
   <div id="reto" style="display:none"></div>
   <div id="insignia"><strong>🏅 ¡Explorador/a de la Ruta 7!</strong><p>Completaste el reto. ¡Gracias por cuidar la Patagonia!</p></div>
+</section>
+
+<section id="personajes">
+  <h2>Conoce a los personajes</h2>
+  <div class="pj">
+    <div><div id="pj-a"></div><b>Pudi, el pudú</b><p>El pudú es uno de los ciervos más pequeños del mundo y vive en los bosques del sur de Chile.</p></div>
+    <div><div id="pj-b"></div><b>Zarita, la zarapito</b><p>Su pico largo y recto la ayuda a buscar comida en el barro del humedal. Algunas de su especie viajan desde Alaska.</p></div>
+  </div>
+  <h2 style="margin-top:18px">Diccionario del explorador</h2>
+  <details><summary>🌊 Marea</summary>El mar sube y baja todos los días. Cuando baja, el humedal deja ver barro lleno de comida para las aves.</details>
+  <details><summary>🦆 Humedal</summary>Un lugar con agua y barro donde viven y descansan muchas aves. Es como un restaurante para ellas.</details>
+  <details><summary>🐚 Conchal</summary>Un montón de conchas que dejaron personas que vivieron hace muchísimo tiempo. ¡No se tocan! Son un tesoro de la historia.</details>
+  <details><summary>⛴️ Transbordador</summary>Un barco que lleva autos y personas de un lado al otro cuando el camino se corta por el mar o un fiordo.</details>
+</section>
+
+<section id="juego">
+  <span class="chip">¡Juega y aprende!</span>
+  <h2>Aventura de Pudi</h2>
+  <p>Ayuda a Pudi a recorrer cuatro lugares de la Ruta 7: el río, el humedal, Piedra Azul y el cielo de las aves y los volcanes. <b>Salta</b> las rocas 🪨, <b>gira</b> para romper las cajas de basura 🗑️ y junta conchas 🐚 y estrellas ⭐ con datos curiosos. Al final de cada lugar hay una pregunta.</p>
+  <div class="gw"><canvas id="cv"></canvas><div class="ov" id="ov"></div></div>
+  <div class="ctl"><button id="bj">⬆️ Saltar</button><button id="bg">🌀 Giro</button></div>
+  <p class="nota">Con teclado: Espacio o ↑ para saltar, S para girar. Juego original inspirado en los juegos de plataformas.</p>
+</section>
+
+<section id="fotos">
+  <h2>📸 Comparte tu foto de la Ruta 7</h2>
+  <p>¿Pasaste por la Carretera Austral? Sube una foto de tu paseo. Las fotos se revisan antes de aparecer aquí.</p>
+  <ul class="lista"><li>Solo paisajes, animales o tu propia familia.</li><li>No subas fotos de otros niños, documentos ni matrículas de autos.</li><li>Apaga la ubicación de la cámara.</li></ul>
+  <div id="bform"></div>
+  <div id="gal"></div>
 </section>
 
 <section id="cuidemos">
@@ -177,6 +220,88 @@ function mostrar(){
   };});
 }
 function reiniciar(){aciertos=0;actual=0;mostrar();}
+
+// === PERSONAJES Y JUEGO ===
+var PUDU='<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><g stroke="#4a2f1b" stroke-width="2" stroke-linejoin="round"><rect x="28" y="68" width="7" height="22" rx="3" fill="#7a4f2e"/><rect x="42" y="70" width="7" height="20" rx="3" fill="#7a4f2e"/><rect x="58" y="70" width="7" height="20" rx="3" fill="#7a4f2e"/><rect x="70" y="68" width="7" height="22" rx="3" fill="#7a4f2e"/><ellipse cx="50" cy="60" rx="30" ry="18" fill="#b07a4c"/><circle cx="80" cy="40" r="14" fill="#c08a5a"/><path d="M76 28 L72 14 M85 28 L90 14" fill="none" stroke-width="3"/><ellipse cx="70" cy="33" rx="5" ry="8" fill="#c08a5a" transform="rotate(-25 70 33)"/></g><circle cx="42" cy="54" r="3" fill="#f6e3c4"/><circle cx="54" cy="50" r="3" fill="#f6e3c4"/><circle cx="62" cy="60" r="3" fill="#f6e3c4"/><circle cx="46" cy="66" r="3" fill="#f6e3c4"/><circle cx="84" cy="38" r="4" fill="#fff"/><circle cx="85" cy="38" r="2" fill="#222"/><circle cx="92" cy="44" r="2.6" fill="#3a2414"/><path d="M21 58 q-9 -2 -9 -9" stroke="#4a2f1b" stroke-width="3" fill="none"/></svg>';
+var ZARA='<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><g stroke="#3b3f46" stroke-width="2" stroke-linejoin="round"><path d="M40 66 L38 94 M52 66 L54 94" fill="none" stroke="#d98a6a" stroke-width="3"/><path d="M20 52 L6 62 L22 62 Z" fill="#33363c"/><ellipse cx="45" cy="52" rx="26" ry="15" fill="#8a8f98"/><ellipse cx="48" cy="58" rx="18" ry="8" fill="#c76f4b" stroke="none"/><circle cx="70" cy="36" r="10" fill="#9aa0a8"/><path d="M78 38 L99 44" stroke="#d98a6a" stroke-width="3" fill="none"/></g><path d="M94 42.5 L99 44" stroke="#3b3f46" stroke-width="3"/><circle cx="72" cy="34" r="3" fill="#fff"/><circle cx="73" cy="34" r="1.6" fill="#222"/></svg>';
+['pj-h','pj-a'].forEach(function(i){document.getElementById(i).innerHTML=PUDU;});
+document.getElementById('pj-b').innerHTML=ZARA;
+function svgImg(t){var i=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(t);return i;}
+
+(function(){
+var cv=document.getElementById('cv'),x=cv.getContext('2d'),ov=document.getElementById('ov'),W=800,H=400,G=330,PX=110,LEN=5000,E,img=svgImg(PUDU);
+cv.width=W;cv.height=H;
+var Z=[
+ {n:'Río Chamiza',c1:'#bfe6f2',c2:'#2f7d62',m:'#7fb3c4',q:{t:'¿De qué lago baja el río Chamiza?',o:['Lago Chapo','Lago Titicaca','Lago Rapel'],c:0,e:'El río Chamiza baja del lago Chapo y llega al mar.'}},
+ {n:'Humedal de Coihuín',c1:'#fbe7b5',c2:'#7a9a55',m:'#d3b878',q:{t:'¿Desde dónde viajan algunas aves hasta el humedal?',o:['Alaska','Australia','Islandia'],c:0,e:'Como el zarapito de pico recto, que viaja desde Alaska.'}},
+ {n:'Piedra Azul',c1:'#cfd8f5',c2:'#b88a5a',m:'#9aa5cf',q:{t:'¿Qué es un conchal?',o:['Un depósito de conchas dejado por personas antiguas','Un tipo de pez','Una isla con volcanes'],c:0,e:'En Piedra Azul hay conchales de hace más de 6.000 años.'}},
+ {n:'Aves y volcanes',c1:'#dfe3f7',c2:'#6b8f71',m:'#8c93b3',nv:1,q:{t:'¿Cuál de estos es un volcán de la Región de Los Lagos?',o:['Osorno','Aconcagua','Torres del Paine'],c:0,e:'El Osorno y el Calbuco son volcanes de la Región de Los Lagos. ¡Y el cóndor vuela alto sobre la cordillera!'}}
+];
+var D=['La Ruta 7 mide unos 1.240 km y empieza en Puerto Montt.','El pudú es uno de los ciervos más pequeños del mundo.','Un conchal es un montón de conchas que dejaron personas antiguas.','Algunas aves llegan al humedal desde Alaska.','La Carretera Austral empezó a construirse en 1976.','Un humedal es como un restaurante para las aves.','Los volcanes Osorno y Calbuco están en la Región de Los Lagos.','Chile tiene muchísimos volcanes: está en el Cinturón de Fuego del Pacífico.','El cóndor andino es una de las aves voladoras más grandes del mundo.'];
+function ver(h){ov.innerHTML=h;ov.style.display='flex';}
+function ocultar(){ov.style.display='none';}
+function nuevo(){E={wx:0,y:G,vy:0,sp:0,vida:3,pts:0,z:0,o:[],nx:600,msg:'',mt:0,on:false,inv:0,d:0};}
+function inicio(){nuevo();ver('<h3>🦌 Aventura de Pudi</h3><p>Corre por la Ruta 7. <b>Salta</b> las rocas 🪨 y <b>gira</b> para romper las cajas de basura 🗑️. ¡Junta conchas 🐚 y estrellas ⭐!</p><button id="go">¡Jugar!</button>');document.getElementById('go').onclick=function(){ocultar();E.on=true;};}
+function fin(ok){E.on=false;ver('<h3>'+(ok?'🏅 ¡Explorador/a de la Ruta 7!':'¡Buen intento!')+'</h3><p>Puntos: <b>'+E.pts+'</b></p><p>'+(ok?'¡Completaste los cuatro lugares y cuidaste la Patagonia!':'Inténtalo de nuevo: salta las rocas y gira para romper la basura.')+'</p><button id="re">Jugar otra vez</button>');document.getElementById('re').onclick=inicio;}
+function preg(){E.on=false;var q=Z[E.z].q,h='<h3>🧠 Pregunta: '+Z[E.z].n+'</h3><p>'+q.t+'</p>';
+ q.o.forEach(function(t,i){h+='<button data-i="'+i+'">'+t+'</button>';});ver(h);
+ ov.querySelectorAll('button').forEach(function(b){b.onclick=function(){var ok=+b.dataset.i===q.c;if(ok)E.pts+=50;
+  ver('<h3>'+(ok?'¡Correcto! +50':'¡Casi!')+'</h3><p>'+q.e+'</p><button id="sig">Seguir ➡️</button>');
+  document.getElementById('sig').onclick=function(){E.z++;if(E.z>=Z.length){fin(true);}else{ocultar();E.on=true;}};};});}
+function saltar(){if(E.on&&E.y>=G)E.vy=-13.5;}
+function giro(){if(E.on&&E.sp<=-12)E.sp=24;}
+function paso(){
+ E.wx+=4.2+E.z*.5;E.vy+=.7;E.y+=E.vy;if(E.y>=G){E.y=G;E.vy=0;}
+ if(E.sp>-12)E.sp--;if(E.inv>0)E.inv--;if(E.mt>0)E.mt--;
+ if(E.wx>=(E.z+1)*LEN){preg();return;}
+ if(E.wx>=E.nx){var r=Math.random(),t=r<.35?'c':r<.6?'r':r<.85?'s':'e';
+  E.o.push({t:t,x:E.wx+W+40,y:t=='c'?G-42:t=='r'?G-30:G-(Math.random()<.5?40:115)});E.nx=E.wx+260+Math.random()*200;}
+ var pw=E.sp>0?66:42,py=E.y-46;
+ E.o=E.o.filter(function(o){var sx=o.x-E.wx;if(sx<-60)return false;
+  var w=o.t=='r'?44:o.t=='c'?42:30,h=o.t=='r'?30:o.t=='c'?42:30;
+  if(PX<sx+w&&PX+pw>sx&&py<o.y+h&&py+46>o.y){
+   if(o.t=='s'){E.pts+=5;return false;}
+   if(o.t=='e'){E.pts+=20;E.msg='💡 '+D[E.d++%D.length];E.mt=220;return false;}
+   if(o.t=='c'&&E.sp>0){E.pts+=10;E.msg='¡Limpiaste la basura! +10';E.mt=80;return false;}
+   if(E.inv===0){E.vida--;E.inv=90;E.msg='¡Ouch! Salta las rocas y gira para romper la basura';E.mt=110;if(E.vida<=0)fin(false);}
+   return false;}
+  return true;});
+}
+function cerro(k,c,hs,nv){x.fillStyle=c;var a=300,off=-((E.wx*k)%(a*hs.length));
+ for(var i=0;i<hs.length*2+2;i++){var bx=off+i*a,h=hs[i%hs.length];x.beginPath();x.moveTo(bx,G);x.lineTo(bx+a/2,G-h*1.6);x.lineTo(bx+a,G);x.fill();
+  if(nv){x.fillStyle='#ffffff';x.beginPath();x.moveTo(bx+a/2,G-h*1.6);x.lineTo(bx+a/2-a*.14,G-h*1.6+h*.45);x.lineTo(bx+a/2+a*.14,G-h*1.6+h*.45);x.fill();x.fillStyle=c;}}}
+function dibujar(){
+ var z=Z[Math.min(E.z,Z.length-1)],g=x.createLinearGradient(0,0,0,G);g.addColorStop(0,z.c1);g.addColorStop(1,'#ffffff');x.fillStyle=g;x.fillRect(0,0,W,H);
+ cerro(.15,z.m,[130,90,160,110],z.nv);cerro(.4,z.c2,[70,50,85,60]);
+ x.fillStyle=z.c2;x.fillRect(0,G,W,H-G);x.fillStyle='rgba(0,0,0,.15)';x.fillRect(0,G,W,8);
+ x.textAlign='left';x.textBaseline='bottom';x.font='38px serif';
+ E.o.forEach(function(o){x.fillText({c:'🗑️',r:'🪨',s:'🐚',e:'⭐'}[o.t],o.x-E.wx,o.y+(o.t=='r'?34:o.t=='c'?44:32));});
+ if(!(E.inv>0&&E.inv%10<5)){x.save();x.translate(PX+22,E.y-30);if(E.sp>0)x.rotate(E.sp*.55);x.drawImage(img,-38,-38,76,76);x.restore();}
+ x.textBaseline='top';x.font='bold 22px system-ui, sans-serif';x.fillStyle='#22302b';
+ x.fillText('❤️'.repeat(Math.max(E.vida,0))+'  🐚 '+E.pts,12,10);x.textAlign='right';x.fillText(z.n,W-12,10);x.textAlign='left';
+ if(E.mt>0){x.fillStyle='rgba(255,255,255,.92)';x.fillRect(10,44,W-20,34);x.fillStyle='#1f5f4a';x.font='bold 17px system-ui, sans-serif';x.fillText(E.msg,20,52);}
+}
+var last=0,acc=0;
+function loop(t){acc=Math.min(acc+(t-last),100);last=t;while(acc>=16.7){if(E.on)paso();acc-=16.7;}dibujar();requestAnimationFrame(loop);}
+cv.addEventListener('pointerdown',saltar);
+document.getElementById('bj').addEventListener('pointerdown',saltar);
+document.getElementById('bg').addEventListener('pointerdown',giro);
+document.addEventListener('keydown',function(e){if(!E.on)return;
+ if(e.code==='Space'||e.code==='ArrowUp'||e.code==='KeyW'){e.preventDefault();saltar();}
+ if(e.code==='KeyS'||e.code==='KeyX'||e.code==='ShiftLeft'){e.preventDefault();giro();}});
+inicio();requestAnimationFrame(loop);
+})();
+
+// === FOTOS DE VISITANTES ===
+var FORM_URL=''; // Pega aquí el enlace de tu Formulario de Google (ver README)
+document.getElementById('bform').innerHTML=FORM_URL?'<a class="grande" href="'+FORM_URL+'" target="_blank" rel="noopener">📸 Subir mi foto</a><p class="nota">Para subir la foto se pide iniciar sesión con una cuenta de Google.</p>':'<p class="nota">Pronto podrás subir tu foto aquí.</p>';
+var gal=document.getElementById('gal');
+fetch('galeria.json').then(function(r){return r.json();}).then(function(l){
+ if(!l.length){gal.innerHTML='<p class="nota">Aún no hay fotos. ¡Sé la primera persona en compartir la suya!</p>';return;}
+ l.forEach(function(f){var fg=document.createElement('figure'),im=document.createElement('img'),c=document.createElement('figcaption');
+  im.src='galeria/'+f.archivo;im.alt=f.titulo||'Foto de la Ruta 7';im.loading='lazy';c.textContent=(f.titulo||'')+(f.autor?' · '+f.autor:'');
+  fg.appendChild(im);fg.appendChild(c);gal.appendChild(fg);});
+}).catch(function(){gal.innerHTML='';});
 document.getElementById('btnReto').onclick=function(){cont.style.display='block';document.getElementById('insignia').style.display='none';reiniciar();cont.scrollIntoView({behavior:'smooth'});};
 </script>
 </body>
